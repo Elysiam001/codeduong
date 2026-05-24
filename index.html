@@ -1,0 +1,679 @@
+<!-- Sinh viên: [Nguyễn Bình Dương] | MSSV: [24DCNT0012] | Lớp: [14A-CNTT] | Ngày nộp: [24/05/2026] -->
+<!-- Dự án môn học: Thiết kế Web Thể thao Chuyên nghiệp - APEX ARENA -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="APEX ARENA - Hệ thống mua sắm đồ thể thao cao cấp và trung tâm trải nghiệm thể thao điện ảnh chuyên nghiệp. Thiết kế bởi Nguyễn Bình Dương - MSSV 24DCNT0012.">
+    <title>APEX ARENA | Thế Giới Thể Thao Điện Ảnh</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Glow Effects (Cinematic Background) -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span class="toast-icon"><i data-lucide="check-circle-2"></i></span>
+        <span id="toast-message" class="toast-text">Thông báo mặc định!</span>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="main-header glassmorphism">
+        <div class="container header-container">
+            <a href="#" class="logo-brand">
+                <span class="logo-accent">APEX</span>
+                <span class="logo-white">ARENA</span>
+            </a>
+
+            <!-- Search Bar in Header -->
+            <div class="search-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm, môn thể thao..." autocomplete="off">
+                <button id="clear-search" class="clear-search-btn hidden"><i data-lucide="x"></i></button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-target="home">Trang Chủ</a>
+                <a href="#store-section" class="nav-link">Cửa Hàng</a>
+                <a href="#videos-section" class="nav-link">Cinematic Videos</a>
+            </nav>
+
+            <!-- User Actions & Controls -->
+            <div class="header-actions">
+                <!-- Bookmarks (Yêu thích) Trigger -->
+                <button class="action-btn" id="bookmarks-trigger" title="Danh sách yêu thích">
+                    <i data-lucide="heart"></i>
+                    <span class="badge badge-amber" id="bookmark-count">0</span>
+                </button>
+
+                <!-- Shopping Cart Trigger -->
+                <button class="action-btn" id="cart-trigger" title="Giỏ hàng">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="badge badge-orange" id="cart-count">0</span>
+                </button>
+
+                <!-- User Center / History Trigger -->
+                <button class="action-btn" id="history-trigger" title="Lịch sử hoạt động">
+                    <i data-lucide="user-check"></i>
+                </button>
+
+                <!-- Auth State UI -->
+                <div class="auth-ui-wrapper">
+                    <button class="btn btn-primary btn-sm login-trigger" id="navbar-login-btn">
+                        <i data-lucide="log-in"></i> Đăng Nhập
+                    </button>
+                    <div class="user-profile-menu hidden" id="user-profile-badge">
+                        <div class="user-avatar" id="user-avatar-display">BD</div>
+                        <span class="username" id="username-display">Bình Dương</span>
+                        <i data-lucide="chevron-down" class="dropdown-icon"></i>
+                        <div class="dropdown-profile glassmorphism">
+                            <a href="#" class="dropdown-item" id="btn-open-activity-menu">
+                                <i data-lucide="history"></i> Lịch sử & Yêu thích
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a href="#" class="dropdown-item logout-action" id="btn-logout">
+                                <i data-lucide="log-out"></i> Đăng Xuất
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hamburger menu (Mobile) -->
+                <button class="mobile-menu-toggle" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav glassmorphism hidden" id="mobile-navigation">
+            <div class="mobile-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="mobile-search-input" placeholder="Tìm kiếm...">
+            </div>
+            <a href="#" class="mobile-nav-link active" data-target="home">Trang Chủ</a>
+            <a href="#store-section" class="mobile-nav-link">Cửa Hàng</a>
+            <a href="#videos-section" class="mobile-nav-link">Cinematic Videos</a>
+            <hr class="mobile-divider">
+            <div class="mobile-actions-group">
+                <button class="mobile-menu-item" id="mobile-bookmarks-btn">
+                    <i data-lucide="heart"></i> Yêu Thích (<span id="mobile-bookmark-count">0</span>)
+                </button>
+                <button class="mobile-menu-item" id="mobile-cart-btn">
+                    <i data-lucide="shopping-bag"></i> Giỏ Hàng (<span id="mobile-cart-count">0</span>)
+                </button>
+                <button class="mobile-menu-item" id="mobile-history-btn">
+                    <i data-lucide="history"></i> Lịch Sử hoạt động
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main>
+
+        <!-- HERO CINEMATIC BANNER -->
+        <section class="hero-banner" id="home-hero">
+            <div class="hero-overlay"></div>
+            <!-- Dynamic Background -->
+            <div class="hero-bg-img" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1920&auto=format&fit=crop');"></div>
+            
+            <div class="container hero-content-container">
+                <div class="hero-content">
+                    <span class="hero-badge cinematic-glow">
+                        <span class="pulse-dot"></span> XU HƯỚNG MÙA NÀY
+                    </span>
+                    <h1 class="hero-title gradient-text">BỨT PHÁ GIỚI HẠN<br>APEX SPEED PRO</h1>
+                    <p class="hero-description">Trải nghiệm dòng sản phẩm giày chạy bộ cao cấp tích hợp sợi carbon thế hệ mới. Đem đến lực đẩy vượt trội, thiết kế khí động học tinh tế và cảm giác êm ái chưa từng có.</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" id="hero-cta-buy">
+                            <i data-lucide="shopping-cart"></i> Mua Ngay
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="hero-cta-play">
+                            <i data-lucide="play-circle"></i> Xem Trailer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Floating Spec Card -->
+                <div class="hero-spec-card glassmorphism">
+                    <div class="card-glow"></div>
+                    <div class="spec-row">
+                        <span class="spec-label">Trọng lượng:</span>
+                        <span class="spec-value">185g (Siêu nhẹ)</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Đế giữa:</span>
+                        <span class="spec-value">ZoomX Carbon Plate</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Hiệu năng:</span>
+                        <span class="spec-value">+4.2% Tốc độ đẩy</span>
+                    </div>
+                    <div class="spec-progress-bar">
+                        <div class="spec-progress" style="width: 95%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES & FILTER NAVIGATION -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="section-title-wrap">
+                        <h2 class="section-title">PHÂN LOẠI</h2>
+                        <div class="accent-line"></div>
+                    </div>
+                    
+                    <div class="filter-pills" id="category-filter-container">
+                        <button class="filter-pill active" data-category="all">Tất Cả Đồ Dùng</button>
+                        <button class="filter-pill" data-category="bong-da"><i data-lucide="activity"></i> Bóng Đá</button>
+                        <button class="filter-pill" data-category="bong-ro"><i data-lucide="dribbble"></i> Bóng Rổ</button>
+                        <button class="filter-pill" data-category="chay-bo"><i data-lucide="footprints"></i> Chạy Bộ</button>
+                        <button class="filter-pill" data-category="gym-fitness"><i data-lucide="dumbbells"></i> Gym & Fitness</button>
+                        <button class="filter-pill" data-category="tennis"><i data-lucide="award"></i> Tennis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAROUSEL NGANG SẢN PHẨM THỂ THAO -->
+        <section class="store-section" id="store-section">
+            <div class="container">
+                <div class="store-header">
+                    <div class="section-title-wrap">
+                        <h2 class="section-title">SẢN PHẨM CAO CẤP</h2>
+                        <p class="section-subtitle">Thiết bị, phụ kiện thể thao chính hãng chuyên nghiệp</p>
+                    </div>
+                    
+                    <!-- Carousel Custom Navigation Controls -->
+                    <div class="carousel-controls">
+                        <button class="carousel-arrow arrow-prev" id="carousel-prev-btn" title="Trước">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <button class="carousel-arrow arrow-next" id="carousel-next-btn" title="Sau">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Horizontal Product Carousel Wrapper -->
+                <div class="carousel-viewport" id="carousel-viewport-container">
+                    <div class="carousel-track" id="product-carousel-track">
+                        <!-- Product Cards will be dynamically injected here via JS -->
+                        <div class="skeleton-loader-card"></div>
+                        <div class="skeleton-loader-card"></div>
+                        <div class="skeleton-loader-card"></div>
+                        <div class="skeleton-loader-card"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CINEMATIC VIDEO PLAYLIST SECTION -->
+        <section class="videos-section" id="videos-section">
+            <div class="container">
+                <div class="section-title-wrap text-center">
+                    <span class="badge badge-amber text-center">TRUNG TÂM PHÁT SÓNG</span>
+                    <h2 class="section-title text-center">CINEMATIC VIDEOS</h2>
+                    <p class="section-subtitle text-center">Cảm hứng luyện tập đột phá từ những khoảnh khắc điện ảnh thể thao đỉnh cao</p>
+                </div>
+
+                <div class="video-grid" id="video-playlist-grid">
+                    <!-- Videos cards injected here via JS -->
+                    <div class="video-card-skeleton"></div>
+                    <div class="video-card-skeleton"></div>
+                    <div class="video-card-skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH MANDATORY STUDENT PERSONALIZATION -->
+    <footer class="main-footer">
+        <div class="footer-glow"></div>
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-brand-column">
+                    <a href="#" class="logo-brand footer-logo">
+                        <span class="logo-accent">APEX</span>
+                        <span class="logo-white">ARENA</span>
+                    </a>
+                    <p class="footer-desc">Được xây dựng với mục tiêu định hình trải nghiệm thương mại điện tử thể thao đỉnh cao. Nền tảng chuyên nghiệp ứng dụng công nghệ Cinematic Dark Mode tiên tiến nhất.</p>
+                    
+                    <!-- Contact & Support details -->
+                    <div class="footer-contact-info" style="margin-top: 15px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--color-text-gray);">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="phone" style="width: 14px; height: 14px; color: var(--color-primary);"></i>
+                            <span>Hotline: <a href="tel:0374751820" style="color: var(--color-text-white); font-weight: 700; transition: var(--transition-fast);" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-text-white)'">0374751820</a></span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="map-pin" style="width: 14px; height: 14px; color: var(--color-primary);"></i>
+                            <span>Địa chỉ: <strong style="color: var(--color-text-white);">123 phường Việt Yên, tỉnh Bắc Ninh</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/bihduong206" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Facebook hỗ trợ"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-icon-btn"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-icon-btn"><i data-lucide="youtube"></i></a>
+                        <a href="#" class="social-icon-btn"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links-column">
+                    <h4 class="footer-title">Dịch Vụ</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Giao Hàng Siêu Tốc 2h</a></li>
+                        <li><a href="#">Đổi Trả Trực Tuyến Dễ Dàng</a></li>
+                        <li><a href="#">Tư Vấn Thiết Bị Tập Luyện</a></li>
+                        <li><a href="#">Chăm Sóc Khách Hàng VIP</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-column">
+                    <h4 class="footer-title">Hỗ Trợ</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Chính Sách Bảo Hành</a></li>
+                        <li><a href="#">Hướng Dẫn Chọn Kích Cỡ</a></li>
+                        <li><a href="#">Điều Khoản Sử Dụng</a></li>
+                        <li><a href="#">Hệ Thống Cửa Hàng</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter-column">
+                    <h4 class="footer-title">Đăng Ký Nhận Tin</h4>
+                    <p class="footer-desc">Đăng ký để nhận thông tin về sản phẩm giới hạn sớm nhất.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Địa chỉ Email của bạn..." class="newsletter-input">
+                        <button class="btn btn-primary newsletter-btn"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 APEX ARENA. Bảo lưu mọi quyền.</p>
+                
+                <!-- MANDATORY STUDENT PERSONALIZATION DATA -->
+                <div class="student-attribution glassmorphism">
+                    <i data-lucide="graduation-cap" class="student-cap-icon"></i>
+                    <span>Sinh viên thực hiện: <strong class="student-highlight">Nguyễn Bình Dương</strong> — MSSV: <strong class="student-highlight">24DCNT0012</strong> — Lớp: <strong class="student-highlight">14A-CNTT</strong></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= DRAWERS & MODALS (OVERLAYS) ================= -->
+
+    <!-- 1. DETAIL OVERLAY PANEL (TRANG CHI TIẾT SẢN PHẨM) -->
+    <div class="drawer-overlay hidden" id="product-detail-drawer">
+        <div class="drawer-backdrop" id="detail-backdrop"></div>
+        <div class="drawer-content drawer-large glassmorphism">
+            <button class="drawer-close-btn" id="close-detail-btn" title="Đóng panel">
+                <i data-lucide="x"></i>
+            </button>
+            
+            <div class="detail-container-inner" id="dynamic-detail-content">
+                <!-- Injected dynamically in main.js -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 2. SHOPPING CART & CHECKOUT DRAWER -->
+    <div class="drawer-overlay hidden" id="cart-drawer">
+        <div class="drawer-backdrop" id="cart-backdrop"></div>
+        <div class="drawer-content glassmorphism">
+            <button class="drawer-close-btn" id="close-cart-btn"><i data-lucide="x"></i></button>
+            
+            <!-- Cart Stage -->
+            <div id="cart-stage-view" class="drawer-flex-wrapper">
+                <div class="drawer-header">
+                    <h3 class="drawer-title"><i data-lucide="shopping-bag" class="icon-orange"></i> GIỎ HÀNG CỦA BẠN</h3>
+                </div>
+                
+                <!-- Cart Items Scroll Area -->
+                <div class="drawer-scroll-body" id="cart-items-container">
+                    <!-- Dynamic Cart items -->
+                    <div class="empty-state">
+                        <i data-lucide="shopping-cart" class="empty-icon"></i>
+                        <p>Giỏ hàng của bạn đang trống!</p>
+                        <button class="btn btn-primary btn-sm close-drawers-action">Khám Phá Cửa Hàng</button>
+                    </div>
+                </div>
+
+                <div class="drawer-footer-checkout glassmorphism">
+                    <div class="price-summary-row">
+                        <span>Tổng số lượng:</span>
+                        <span id="cart-total-qty">0</span>
+                    </div>
+                    <div class="price-summary-row total-row">
+                        <span>TỔNG THANH TOÁN:</span>
+                        <span id="cart-total-price" class="gradient-text-orange">0đ</span>
+                    </div>
+                    <button class="btn btn-primary btn-block btn-lg" id="btn-proceed-checkout">
+                        <i data-lucide="credit-card"></i> TIẾN HÀNH THANH TOÁN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Checkout Stage -->
+            <div id="checkout-stage-view" class="drawer-flex-wrapper hidden">
+                <div class="drawer-header">
+                    <button class="back-btn" id="btn-back-to-cart"><i data-lucide="arrow-left"></i> Quay lại giỏ hàng</button>
+                    <h3 class="drawer-title mt-2"><i data-lucide="credit-card" class="icon-orange"></i> THANH TOÁN ĐƠN HÀNG</h3>
+                </div>
+
+                <div class="drawer-scroll-body p-4">
+                    <!-- Billing Info Form -->
+                    <form id="checkout-form" class="checkout-billing-form">
+                        <h4 class="form-section-title">Thông Tin Giao Hàng</h4>
+                        <div class="form-group">
+                            <label for="checkout-fullname">Họ và Tên*</label>
+                            <input type="text" id="checkout-fullname" placeholder="Nguyễn Bình Dương" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-phone">Số Điện Thoại*</label>
+                            <input type="tel" id="checkout-phone" placeholder="Ví dụ: 0374751820" value="0374751820" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-address">Địa Chỉ Nhận Hàng*</label>
+                            <input type="text" id="checkout-address" placeholder="Ví dụ: 123 phường Việt Yên, tỉnh Bắc Ninh" value="123 phường Việt Yên, tỉnh Bắc Ninh" required>
+                        </div>
+                        
+                        <h4 class="form-section-title mt-4">Phương Thức Thanh Toán</h4>
+                        <div class="payment-methods-grid">
+                            <label class="payment-method-card glassmorphism active">
+                                <input type="radio" name="payment-method" value="credit" checked>
+                                <span class="payment-card-content">
+                                    <i data-lucide="credit-card"></i>
+                                    <span>Thẻ Visa / Mastercard</span>
+                                </span>
+                            </label>
+                            <label class="payment-method-card glassmorphism">
+                                <input type="radio" name="payment-method" value="e-wallet">
+                                <span class="payment-card-content">
+                                    <i data-lucide="wallet"></i>
+                                    <span>Ví MoMo / ZaloPay</span>
+                                </span>
+                            </label>
+                            <label class="payment-method-card glassmorphism">
+                                <input type="radio" name="payment-method" value="cod">
+                                <span class="payment-card-content">
+                                    <i data-lucide="truck"></i>
+                                    <span>Thanh toán COD</span>
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <!-- Credit card simulated fields if selected -->
+                        <div class="credit-card-fields" id="simulated-card-fields">
+                            <div class="form-group">
+                                <label for="card-num">Số thẻ tín dụng (Giả lập)*</label>
+                                <input type="text" id="card-num" placeholder="4111 2222 3333 4444" value="4111 2222 3333 4444">
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="card-exp">Hạn dùng*</label>
+                                    <input type="text" id="card-exp" placeholder="12/29" value="12/29">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvc">CVC*</label>
+                                    <input type="password" id="card-cvc" placeholder="***" value="123">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="drawer-footer-checkout glassmorphism">
+                    <div class="price-summary-row total-row">
+                        <span>TỔNG SỐ TIỀN:</span>
+                        <span id="checkout-total-price" class="gradient-text-orange">0đ</span>
+                    </div>
+                    <button class="btn btn-success btn-block btn-lg" id="btn-complete-order">
+                        <i data-lucide="shield-check"></i> XÁC NHẬN MUA HÀNG
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Confetti Stage -->
+            <div id="checkout-success-view" class="drawer-flex-wrapper hidden">
+                <div class="success-screen-animation">
+                    <div class="confetti-container" id="confetti-effect"></div>
+                    <div class="success-icon-badge">
+                        <i data-lucide="check" class="success-checkmark"></i>
+                    </div>
+                    <h3 class="success-title gradient-text">ĐẶT HÀNG THÀNH CÔNG!</h3>
+                    <p class="success-desc">Cảm ơn quý khách đã tin tưởng mua sắm tại <strong>APEX ARENA</strong>.</p>
+                    
+                    <div class="order-receipt-summary glassmorphism">
+                        <div class="receipt-row">
+                            <span class="receipt-label">Mã đơn hàng:</span>
+                            <span class="receipt-value text-amber" id="success-order-id">#APEX-837482</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Người nhận:</span>
+                            <span class="receipt-value" id="success-customer-name">Nguyễn Bình Dương</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Tổng thanh toán:</span>
+                            <span class="receipt-value text-orange" id="success-total-paid">0đ</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span class="receipt-label">Trạng thái:</span>
+                            <span class="receipt-value status-pill">Đang xử lý</span>
+                        </div>
+                    </div>
+
+                    <p class="receipt-note">Đơn hàng đã được lưu lại trong <strong>Lịch sử mua hàng</strong> của bạn.</p>
+                    
+                    <div class="success-actions">
+                        <button class="btn btn-primary btn-block" id="btn-success-close">TIẾP TỤC MUA SẮM</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 3. USER ACTIVITY & HISTORY DRAWER (Lịch sử xem, Lịch sử mua hàng, Bookmarks) -->
+    <div class="drawer-overlay hidden" id="activity-drawer">
+        <div class="drawer-backdrop" id="activity-backdrop"></div>
+        <div class="drawer-content drawer-medium glassmorphism">
+            <button class="drawer-close-btn" id="close-activity-btn"><i data-lucide="x"></i></button>
+            
+            <div class="drawer-flex-wrapper">
+                <div class="drawer-header">
+                    <h3 class="drawer-title"><i data-lucide="user" class="icon-amber"></i> TRUNG TÂM HOẠT ĐỘNG</h3>
+                </div>
+
+                <!-- Tabs navigation for Activity -->
+                <div class="activity-tabs glassmorphism">
+                    <button class="activity-tab active" data-tab="bookmarks-tab">
+                        <i data-lucide="heart"></i> Yêu Thích (<span id="tab-bookmark-count">0</span>)
+                    </button>
+                    <button class="activity-tab" data-tab="purchase-history-tab">
+                        <i data-lucide="shopping-bag"></i> Đơn Mua (<span id="tab-purchase-count">0</span>)
+                    </button>
+                    <button class="activity-tab" data-tab="view-history-tab">
+                        <i data-lucide="eye"></i> Đã Xem (<span id="tab-view-count">0</span>)
+                    </button>
+                </div>
+
+                <!-- Tabs content area -->
+                <div class="drawer-scroll-body p-4" id="activity-tabs-content">
+                    
+                    <!-- TAB 1: BOOKMARKS (Yêu thích) -->
+                    <div id="bookmarks-tab" class="tab-pane active">
+                        <div class="activity-list" id="activity-bookmarks-list">
+                            <!-- Dynamic Bookmarked items -->
+                            <div class="empty-state">
+                                <i data-lucide="heart-off" class="empty-icon"></i>
+                                <p>Bạn chưa thêm sản phẩm yêu thích nào!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: PURCHASE HISTORY (Mua hàng) -->
+                    <div id="purchase-history-tab" class="tab-pane">
+                        <div class="activity-list" id="activity-purchase-list">
+                            <!-- Dynamic Purchased items -->
+                            <div class="empty-state">
+                                <i data-lucide="package" class="empty-icon"></i>
+                                <p>Lịch sử mua hàng của bạn đang trống!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: VIEW HISTORY (Xem gần đây) -->
+                    <div id="view-history-tab" class="tab-pane">
+                        <div class="view-history-controls mb-3 text-right">
+                            <button class="btn btn-outline btn-xs" id="clear-view-history-btn">
+                                <i data-lucide="trash-2"></i> Xóa lịch sử đã xem
+                            </button>
+                        </div>
+                        <div class="activity-list" id="activity-view-list">
+                            <!-- Dynamic Viewed items -->
+                            <div class="empty-state">
+                                <i data-lucide="eye-off" class="empty-icon"></i>
+                                <p>Lịch sử xem sản phẩm trống!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 4. AUTH MODAL (ĐĂNG NHẬP / ĐĂNG KÝ) -->
+    <div class="modal-overlay hidden" id="auth-modal">
+        <div class="modal-backdrop" id="auth-backdrop"></div>
+        <div class="modal-box glassmorphism">
+            <button class="modal-close-btn" id="close-auth-btn"><i data-lucide="x"></i></button>
+            
+            <div class="modal-body-content">
+                <!-- Modal Navigation Tabs -->
+                <div class="auth-modal-tabs">
+                    <button class="auth-tab active" id="tab-login-btn">ĐĂNG NHẬP</button>
+                    <button class="auth-tab" id="tab-register-btn">ĐĂNG KÝ</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" class="auth-form mt-4">
+                    <p class="auth-sub-desc text-center mb-4">Chào mừng trở lại! Hãy đăng nhập vào tài khoản của bạn.</p>
+                    <div class="form-group">
+                        <label for="login-username">Tên đăng nhập hoặc Email*</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="user" class="input-icon"></i>
+                            <input type="text" id="login-username" placeholder="Nhập tên đăng nhập (mẫu: binhduong)" required value="binhduong">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mật khẩu*</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input type="password" id="login-password" placeholder="Nhập mật khẩu" required value="123456">
+                        </div>
+                    </div>
+                    <div class="form-options mb-4">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me" checked>
+                            <span>Ghi nhớ mật khẩu</span>
+                        </label>
+                        <a href="#" class="forgot-pwd text-amber">Quên mật khẩu?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        ĐĂNG NHẬP NGAY
+                    </button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="register-form" class="auth-form mt-4 hidden">
+                    <p class="auth-sub-desc text-center mb-4">Đăng ký tài khoản mới để theo dõi lịch sử và nhận ưu đãi riêng.</p>
+                    <div class="form-group">
+                        <label for="reg-fullname">Họ và Tên của bạn*</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="user" class="input-icon"></i>
+                            <input type="text" id="reg-fullname" placeholder="Nguyễn Bình Dương" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-username">Tên đăng nhập mới*</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="smile" class="input-icon"></i>
+                            <input type="text" id="reg-username" placeholder="binhduong2026" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email cá nhân*</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="mail" class="input-icon"></i>
+                            <input type="email" id="reg-email" placeholder="duong@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Mật khẩu bảo mật*</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input type="password" id="reg-password" placeholder="Tối thiểu 6 ký tự" required>
+                        </div>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agree-terms" required checked>
+                            <span>Tôi hoàn toàn đồng ý với mọi điều khoản dịch vụ</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        TẠO TÀI KHOẢN MỚI
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 5. CINEMATIC VIDEO PLAYER MODAL -->
+    <div class="modal-overlay hidden" id="video-player-modal">
+        <div class="modal-backdrop" id="video-backdrop"></div>
+        <div class="video-modal-box glassmorphism">
+            <button class="modal-close-btn video-close-btn" id="close-video-btn"><i data-lucide="x"></i></button>
+            <div class="video-container-ratio">
+                <iframe id="youtube-player-iframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="video-modal-info glassmorphism">
+                <h4 id="video-modal-title" class="video-title-text text-amber">Tiêu đề video mẫu</h4>
+                <p id="video-modal-desc" class="video-desc-text">Mô tả chi tiết video.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- main.js script -->
+    <script src="main.js"></script>
+</body>
+</html>
